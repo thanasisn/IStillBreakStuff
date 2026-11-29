@@ -333,7 +333,7 @@ wait "${pids[@]}"; pids=()
 
 (
   info "##  fi_models/I_run_all.R  ##"
-  Rscript ~/CODE/data_streams/fi_models/I_run_all.R --outdir=~/Formal/REPORTS
+  Rscript ~/CODE/data_streams/fi_models/I_run_all.R --outdir=~/Formal/REPORTS --force
   status=$?
   info "##  End  fi_models/I_run_all.R  STATUS:${status}  ##"
 ) & pids+=($!)
