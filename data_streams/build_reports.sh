@@ -318,18 +318,26 @@ wait "${pids[@]}"; pids=()
 ## Place it after S09_dtk.R has finished (the models need fresh DTK) and
 ## before F09_Dashboard.Rmd. The steps must run in order, so one subshell.
 
+# (
+#   for ss in I01_prices I02_dtk I03_schedule I04_monthly I05_dip I06_compare; do
+#     info "##  ${ss}.R  ##"
+#     Rscript -e "rmarkdown::render('~/CODE/data_streams/fi_models/${ss}.R',
+#                     output_format = 'html_document',
+#                     output_dir    = '~/Formal/REPORTS')"
+#     status=$?
+#     info "##  End  ${ss}.R  STATUS:${status}  ##"
+#     ## a fail-safe stopped this step: do not run the next ones on stale data
+#     [ "$status" -ne 0 ] && break
+#   done
+# ) & pids+=($!)
+
 (
-  for ss in I01_prices I02_dtk I03_schedule I04_monthly I05_dip I06_compare; do
-    info "##  ${ss}.R  ##"
-    Rscript -e "rmarkdown::render('~/CODE/data_streams/fi_models/${ss}.R',
-                    output_format = 'html_document',
-                    output_dir    = '~/Formal/REPORTS')"
-    status=$?
-    info "##  End  ${ss}.R  STATUS:${status}  ##"
-    ## a fail-safe stopped this step: do not run the next ones on stale data
-    [ "$status" -ne 0 ] && break
-  done
+  info "##  fi_models/I_run_all.R  ##"
+  Rscript ~/CODE/data_streams/fi_models/I_run_all.R --outdir=~/Formal/REPORTS
+  status=$?
+  info "##  End  fi_models/I_run_all.R  STATUS:${status}  ##"
 ) & pids+=($!)
+
 
 ##  End of script  -------------------------------------------------------------
 info "##    END $0    ##"
