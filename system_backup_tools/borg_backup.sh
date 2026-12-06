@@ -173,7 +173,6 @@ export BORG_RELOCATED_REPO_ACCESS_IS_OK=yes
 # cat "$CONF_FILE" | sed '/^#/d'
 # set
 
-
 ## check whether the variables are set and not null
 : "${BORG_REPO:?}"
 : "${BORG_PASSPHRASE:?}"
@@ -243,6 +242,14 @@ echo
 ${BORG} --remote-path "${BORG}" info
 echo
 
+
+BORG_ARGS=()
+
+if [[ -n "${BORG_REMOTE_PATH:-}" ]]; then
+    BORG_ARGS+=(--remote-path="$BORG_REMOTE_PATH")
+fi
+
+
 info2 "Will start backup"
 info  "start backup"
 TIC=$(date +'%s')
@@ -254,11 +261,12 @@ ${BORG} create                                 \
         --remote-ratelimit    "${RATE_LIM}"    \
         --remote-path         "${BORG}"        \
         --checkpoint-interval "${CHKPNT_INT}"  \
+        "${BORG_ARGS[@]}"                      \
         --list                                 \
         --progress                             \
         --show-rc                              \
         --nobsdflags                           \
-        --compression        $COMPRESSION    \
+        --compression        $COMPRESSION      \
         --exclude-if-present '.excludeBacula'  \
         --exclude-from       "${EXCLUDE_FILE}" \
                                                \
