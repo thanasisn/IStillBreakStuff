@@ -196,8 +196,10 @@ export BORG_RELOCATED_REPO_ACCESS_IS_OK=yes
 COMPRESSION="${COMPRESSION:-auto,lzma,4}"
 
 echo
-echo "Compression set $COMPRESSION"
+echo "Compression set: $COMPRESSION"
+echo "Exclude file   : $EXCLUDE_FILE"
 echo
+
 
 ## remove existing log files to clear ownership
 rm -f "${LOG_FILE}" "${ERR_FILE}" "${FIL_FILE}"
@@ -235,6 +237,7 @@ echo "--------------------------------------------------------------------------
 info2 "Break lock of $BORG_REPO"
 ${BORG} break-lock
 echo
+
 
 ## export some info before backup
 ${BORG} --remote-path "${BORG}" info
