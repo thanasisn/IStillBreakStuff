@@ -194,6 +194,12 @@ export BORG_RELOCATED_REPO_ACCESS_IS_OK=yes
 ## Default compression
 COMPRESSION="${COMPRESSION:-auto,lzma,4}"
 
+## Profile compression
+if [[ -n "${BORG_COMPRESSION:-}" ]]; then
+    COMPRESSION="${BORG_COMPRESSION}"
+fi
+
+
 echo
 echo "Compression set: $COMPRESSION"
 echo "Exclude file   : $EXCLUDE_FILE"
