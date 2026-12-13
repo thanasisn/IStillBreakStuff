@@ -74,10 +74,14 @@ numlockx on
 # killall -s 9 evolution
 # nohup $HOME/BASH/deamonize.sh "evolution -c calendar --name Evolution_i3" &
 
-killall -s 9 thunderbird
-pkill        thunderbird
+# killall -s 9 thunderbird
+# pkill        thunderbird
 # GTK_THEME=Adwaita:dark nohup "$daemonize" "$HOME/.nix-profile/bin/thunderbird" &
-GTK_THEME=Adwaita:dark setsid "$HOME/.nix-profile/bin/thunderbird" &
+# GTK_THEME=Adwaita:dark setsid "$HOME/.nix-profile/bin/thunderbird" &
+
+killall -s 9 betterbird
+GTK_THEME=Adwaita:dark setsid "$HOME/PROGRAMS/betterbird/betterbird" &
+
 
 # pkill evolution
 # nohup $HOME/BASH/deamonize.sh "evolution" &

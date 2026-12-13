@@ -6,7 +6,7 @@
 ## Create images for display
 workingdir="/dev/shm/CONKY"
 mkdir -p "$workingdir"
-cd "$workingdir"
+cd "$workingdir" || exit
 
 colorback="black"
 colorfont="grey"
@@ -15,11 +15,12 @@ xpad="0"
 ypad="20" ## allow for status bar
 
 # https://imagemagick.org/script/color.php
-[ $(hostname) == "sagan"  ] && colorfont="DarkOrange2"
-[ $(hostname) == "tyler"  ] && colorfont="cyan4"
-[ $(hostname) == "blue"   ] && colorfont="RoyalBlue1"
-[ $(hostname) == "crane"  ] && colorfont="crimson"
-[ $(hostname) == "cranea" ] && colorfont="ForestGreen"
+[ "$(hostname)" == "sagan"  ] && colorfont="DarkOrange2"
+[ "$(hostname)" == "tyler"  ] && colorfont="cyan4"
+[ "$(hostname)" == "blue"   ] && colorfont="RoyalBlue1"
+[ "$(hostname)" == "crane"  ] && colorfont="crimson"
+[ "$(hostname)" == "durden" ] && colorfont="green"
+[ "$(hostname)" == "cranea" ] && colorfont="ForestGreen"
 
 
 name="$(cat "/etc/os-release" | grep "PRETTY_NAME=" | cut -d'=' -f2- | sed 's/"//g')"
@@ -35,7 +36,7 @@ message="${name}\n$USER @ $(hostname)"
 xrandr |awk '/\*/ {print $1}' | while read resolution ;do
     echo "$resolution"
 
-    convert                                   \
+    magick                                    \
         -size       "$resolution"             \
         -background "$colorback"              \
         -pointsize  "$pointsize"              \
@@ -45,7 +46,6 @@ xrandr |awk '/\*/ {print $1}' | while read resolution ;do
         -flatten                              \
         BackGround_"$resolution".png
 done
-
 
 
 ## display images on all screens background
