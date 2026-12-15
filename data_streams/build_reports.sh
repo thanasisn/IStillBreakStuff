@@ -339,6 +339,16 @@ wait "${pids[@]}"; pids=()
   info "##  End  fi_models/I_run_all.R  STATUS:${status}  ##"
 ) & pids+=($!)
 
+(
+  info "##  fi_real_gains/R01_monthly_real.R  ##"
+  ## --force to run 
+  Rscript ~/CODE/data_streams/fi_real_gains/R01_monthly_real.R
+  status=$?
+  info "##  End  fi_real_gains/R01_monthly_real.R  STATUS:${status}  ##"
+) & pids+=($!)
+
+
+wait "${pids[@]}"; pids=()
 
 ##  End of script  -------------------------------------------------------------
 info "##    END $0    ##"
