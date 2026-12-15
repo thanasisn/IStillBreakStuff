@@ -263,11 +263,11 @@ printf "Added  : %5s %12s\n" "$(cat "${diffile}" | grep -c "^added")" "$(bytesTo
 printf "Changed: %5s\n" "$(cat "${diffile}" | grep -vc "^added\|^removed" )"
 printf "Total  : %5s\n" "$(cat "${diffile}" | wc -l )"
 
-
-echo export BORG_REPO="$BORG_REPO"
-echo export BORG_RSH="$BORG_RSH"
-echo export BORG_PASSPHRASE="$BORG_PASSPHRASE"
-echo export BORG_RELOCATED_REPO_ACCESS_IS_OK=yes
+echo
+echo "export BORG_REPO='$BORG_REPO'"
+echo "export BORG_RSH='$BORG_RSH'"
+echo "export BORG_PASSPHRASE='$BORG_PASSPHRASE'"
+echo "export BORG_RELOCATED_REPO_ACCESS_IS_OK=yes"
 
 echo
 echo "Output file: ${diffile}"
