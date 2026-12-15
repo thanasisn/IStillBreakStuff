@@ -341,11 +341,12 @@ wait "${pids[@]}"; pids=()
 
 (
   info "##  fi_real_gains/R01_monthly_real.R  ##"
-  ## --force to run 
-  Rscript ~/CODE/data_streams/fi_real_gains/R01_monthly_real.R
-  status=$?
-  info "##  End  fi_real_gains/R01_monthly_real.R  STATUS:${status}  ##"
+  Rscript -e "rmarkdown::render('~/CODE/data_streams/fi_real_gains/R01_monthly_real.R',
+                  output_format = 'html_document',
+                  output_dir    = '~/Formal/REPORTS')"
+  info "##  End  fi_real_gains/R01_monthly_real.R  STATUS:$?  ##"
 ) & pids+=($!)
+
 
 
 wait "${pids[@]}"; pids=()
