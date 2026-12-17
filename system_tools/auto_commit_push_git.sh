@@ -63,7 +63,7 @@ done
 ## use full paths
 folders=(
   "$HOME/.dot_files"
-  "$HOME/AERML/"
+  "$HOME/AERRTml"
   "$HOME/BBand_LAP"
   "$HOME/CODE/fi_analysis"
   "$HOME/CODE/git_analysis"
