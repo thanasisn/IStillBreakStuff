@@ -142,6 +142,17 @@ pids=()
 wait "${pids[@]}"; pids=()
 
 
+##  MMEX export, pass 1  -------------------------------------------------------
+## M10 writes mmexflatrans, mmexflaDbalance, mmexflStocks.
+## F01, F04, F05, F07 and M07 read these, so M10 must finish before them.
+## Run in the foreground (no &) so the next blocks start only after it ends.
+info "##  M10_mmex_status.R (pass 1: MMEX exports)  ##"
+Rscript -e "rmarkdown::render('~/CODE/data_streams/fi_analysis/M10_mmex_status.R',
+                output_format = 'html_document',
+                output_dir    = '~/Formal/REPORTS')"
+info "##  End  M10_mmex_status.R (pass 1)  STATUS:$?  ##"
+
+
 
 ##  Parse data  ----------------------------------------------------------------
 (
@@ -188,7 +199,7 @@ wait "${pids[@]}"; pids=()
   Rscript -e "rmarkdown::render('~/CODE/data_streams/fi_analysis/M07_expence.R',
                   output_format = 'html_document',
                   output_dir    = '~/Formal/REPORTS')"
-  info "##  End  M3_plots.R STATUS:$?  ##"
+  info "##  End  M07_expence.R STATUS:$?  ##"
 ) & pids+=($!)
 
 
@@ -254,17 +265,9 @@ wait "${pids[@]}"; pids=()
   Rscript -e "rmarkdown::render('~/CODE/data_streams/fi_analysis/F07_trading.R',
                   output_format = 'html_document',
                   output_dir    = '~/Formal/REPORTS')"
-  info "##  End  F06_BNP_Flexi.R  STATUS:$?  ##"
+  info "##  End  F07_trading.R  STATUS:$?  ##"
 ) & pids+=($!)
 
-(
-  sleep 0.2
-  info "##  M10_mmex_status.R  ##"
-  Rscript -e "rmarkdown::render('~/CODE/data_streams/fi_analysis/M10_mmex_status.R',
-                  output_format = 'html_document',
-                  output_dir    = '~/Formal/REPORTS')"
-  info "##  End  F06_BNP_Flexi.R  STATUS:$?  ##"
-) & pids+=($!)
 
 
 
@@ -287,12 +290,24 @@ wait "${pids[@]}"; pids=()
 
 wait "${pids[@]}"; pids=()
 
+
+##  MMEX status, pass 2  -------------------------------------------------------
+## M10 also reads outputs of the display block:
+##   ETF_status (F07), BNPFlexi_status (F06), cass_fl (F03).
+## Re-run it so mmexmytot and ASSET_status (read by M11, M12, M13) are current.
+info "##  M10_mmex_status.R (pass 2: asset totals)  ##"
+Rscript -e "rmarkdown::render('~/CODE/data_streams/fi_analysis/M10_mmex_status.R',
+                output_format = 'html_document',
+                output_dir    = '~/Formal/REPORTS')"
+info "##  End  M10_mmex_status.R (pass 2)  STATUS:$?  ##"
+
+
 (
   info "##  M11_FIRE.R  ##"
   Rscript -e "rmarkdown::render('~/CODE/data_streams/fi_analysis/M11_FIRE.R',
                   output_format = 'html_document',
                   output_dir    = '~/Formal/REPORTS')"
-  info "##  End  M3_plots.R STATUS:$?  ##"
+  info "##  End  M11_FIRE.R STATUS:$?  ##"
 ) & pids+=($!)
 
 ##  Summary  -------------------------------------------------------------------
