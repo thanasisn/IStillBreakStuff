@@ -59,6 +59,11 @@ pids=()
   "$script"
   info "##  End $(basename $script) STATUS:$?  ##"
 
+  script="$HOME/CODE/data_streams/fi_analysis/M01_get_auth_mail.R"
+  info "##  $(basename "$script")  ##"
+  "$script"
+  info "##  End $(basename $script) STATUS:$?  ##"
+
   script="$HOME/CODE/data_streams/fi_analysis/M02_parse_data.R"
   info "##  $(basename "$script")  ##"
   "$script"
@@ -348,7 +353,7 @@ wait "${pids[@]}"; pids=()
 
 (
   info "##  fi_models/I_run_all.R  ##"
-  ## --force to run 
+  ## --force to run
   Rscript ~/CODE/data_streams/fi_models/I_run_all.R --outdir=~/Formal/REPORTS
   status=$?
   info "##  End  fi_models/I_run_all.R  STATUS:${status}  ##"
